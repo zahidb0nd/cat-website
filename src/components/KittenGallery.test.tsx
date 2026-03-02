@@ -22,7 +22,14 @@ vi.mock('framer-motion', () => ({
       viewport: _viewport,
       transition: _transition,
       ...props
-    }: any) => (
+    }: React.HTMLAttributes<HTMLDivElement> & {
+      initial?: unknown;
+      animate?: unknown;
+      exit?: unknown;
+      whileInView?: unknown;
+      viewport?: unknown;
+      transition?: unknown;
+    }) => (
       <div
         className={className}
         onClick={onClick}
