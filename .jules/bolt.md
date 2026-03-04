@@ -9,3 +9,7 @@
 ## 2026-03-03 - Unstable Handlers in useOnClickOutside
 **Learning:** Passing an inline arrow function to `useOnClickOutside` causes unnecessary removal and re-attachment of event listeners on every render, which can degrade performance in interactive components.
 **Action:** Always wrap handlers passed to `useOnClickOutside` in `React.useCallback`.
+
+## 2026-03-04 - React.memo on Static Inline Components
+**Learning:** Defining inline functional components like `Separator = () => (...)` inside the render body of a parent component (e.g., `ExpandableTabsComponent`) causes the inline component to be redefined and remounted on every parent render, leading to unnecessary React reconciliation work.
+**Action:** Extract static sub-components outside the parent component's body and wrap them in `React.memo()` so they maintain referential stability across parent renders.
