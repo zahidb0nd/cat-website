@@ -9,3 +9,7 @@
 ## 2026-03-03 - Unstable Handlers in useOnClickOutside
 **Learning:** Passing an inline arrow function to `useOnClickOutside` causes unnecessary removal and re-attachment of event listeners on every render, which can degrade performance in interactive components.
 **Action:** Always wrap handlers passed to `useOnClickOutside` in `React.useCallback`.
+
+## 2024-05-23 - Inner Components in Render
+**Learning:** Defining sub-components (like `Separator` inside `ExpandableTabsComponent`) causes React to unmount and remount the DOM nodes on every render of the parent component, defeating optimization algorithms and triggering unnecessary reflows.
+**Action:** Always extract sub-components outside of the main component body, and use `React.memo` to prevent redundant rendering if they don't depend on changing props.
