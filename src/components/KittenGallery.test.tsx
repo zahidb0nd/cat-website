@@ -6,7 +6,6 @@ import BreedShowcase from './KittenGallery';
 // Mock framer-motion
 vi.mock('framer-motion', () => ({
   motion: {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     div: ({
       children,
       className,
@@ -22,6 +21,7 @@ vi.mock('framer-motion', () => ({
       viewport: _viewport,
       transition: _transition,
       ...props
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     }: any) => (
       <div
         className={className}

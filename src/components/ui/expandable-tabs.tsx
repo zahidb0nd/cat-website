@@ -117,10 +117,6 @@ function ExpandableTabsComponent({
         [onChange]
     );
 
-    const Separator = () => (
-        <div className="mx-1 h-[24px] w-[1.2px] bg-border" aria-hidden="true" />
-    );
-
     return (
         <div
             ref={outsideClickRef}
@@ -148,5 +144,10 @@ function ExpandableTabsComponent({
         </div>
     );
 }
+
+const Separator = React.memo(() => (
+    <div className="mx-1 h-[24px] w-[1.2px] bg-border" aria-hidden="true" />
+));
+Separator.displayName = "Separator";
 
 export const ExpandableTabs = React.memo(ExpandableTabsComponent);
