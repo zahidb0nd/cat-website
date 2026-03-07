@@ -9,3 +9,7 @@
 ## 2026-03-03 - Unstable Handlers in useOnClickOutside
 **Learning:** Passing an inline arrow function to `useOnClickOutside` causes unnecessary removal and re-attachment of event listeners on every render, which can degrade performance in interactive components.
 **Action:** Always wrap handlers passed to `useOnClickOutside` in `React.useCallback`.
+
+## 2026-03-07 - Inlined Sub-components causing DOM churn
+**Learning:** Defining a functional component (like `Separator`) *inside* the render body of a parent component (like `ExpandableTabsComponent`) causes React to treat it as a new component type on every single render. This forces React to unmount the old DOM node and remount a new one, causing unnecessary DOM churn and performance degradation.
+**Action:** Always define sub-components outside the parent's render function. Use `React.memo` if appropriate to prevent unnecessary re-renders.
