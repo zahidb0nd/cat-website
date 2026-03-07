@@ -93,6 +93,13 @@ const TabButton = React.memo(({ tab, isSelected, index, onSelect, activeColor }:
 });
 TabButton.displayName = "TabButton";
 
+// Optimized: Moved `Separator` component outside the main render function
+// and memoized it to prevent unnecessary DOM unmounting/remounting on every state change.
+const Separator = React.memo(() => (
+    <div className="mx-1 h-[24px] w-[1.2px] bg-border" aria-hidden="true" />
+));
+Separator.displayName = "Separator";
+
 function ExpandableTabsComponent({
     tabs,
     className,
@@ -115,10 +122,6 @@ function ExpandableTabsComponent({
             onChange?.(index);
         },
         [onChange]
-    );
-
-    const Separator = () => (
-        <div className="mx-1 h-[24px] w-[1.2px] bg-border" aria-hidden="true" />
     );
 
     return (
