@@ -15,13 +15,16 @@ vi.mock('framer-motion', () => ({
       role,
       tabIndex,
       // Filter out motion props
+      /* eslint-disable @typescript-eslint/no-unused-vars */
       initial: _initial,
       animate: _animate,
       exit: _exit,
       whileInView: _whileInView,
       viewport: _viewport,
       transition: _transition,
+      /* eslint-enable @typescript-eslint/no-unused-vars */
       ...props
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     }: any) => (
       <div
         className={className}
