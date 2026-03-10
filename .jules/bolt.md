@@ -9,3 +9,7 @@
 ## 2026-03-03 - Unstable Handlers in useOnClickOutside
 **Learning:** Passing an inline arrow function to `useOnClickOutside` causes unnecessary removal and re-attachment of event listeners on every render, which can degrade performance in interactive components.
 **Action:** Always wrap handlers passed to `useOnClickOutside` in `React.useCallback`.
+
+## 2026-03-10 - Framer Motion Bundle Size
+**Learning:** Defaulting to `domMax` in `framer-motion`'s `LazyMotion` provider includes layout animations and drag features, which add ~50kb to the JS bundle even if the app only uses standard animations (`animate`, `whileInView`, `variants`).
+**Action:** If `layout` or `drag` props are not used, use `domAnimation` instead of `domMax` to reduce the initial JS bundle payload.

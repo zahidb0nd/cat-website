@@ -6,7 +6,6 @@ import BreedShowcase from './KittenGallery';
 // Mock framer-motion
 vi.mock('framer-motion', () => ({
   motion: {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     div: ({
       children,
       className,
@@ -15,13 +14,16 @@ vi.mock('framer-motion', () => ({
       role,
       tabIndex,
       // Filter out motion props
+      /* eslint-disable @typescript-eslint/no-unused-vars */
       initial: _initial,
       animate: _animate,
       exit: _exit,
       whileInView: _whileInView,
       viewport: _viewport,
       transition: _transition,
+      /* eslint-enable @typescript-eslint/no-unused-vars */
       ...props
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     }: any) => (
       <div
         className={className}
@@ -48,7 +50,7 @@ vi.mock('framer-motion', () => ({
 // Mock next/image
 vi.mock('next/image', () => ({
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  default: ({ src, alt, fill: _fill, ...props }: any) => (
+  default: ({ src, alt, /* eslint-disable-next-line @typescript-eslint/no-unused-vars */ fill: _fill, ...props }: any) => (
     // eslint-disable-next-line @next/next/no-img-element
     <img src={src} alt={alt} {...props} />
   ),
